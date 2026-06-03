@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ANTIGRAVITY 실시간 스캘핑 대시보드</title>
+    <!-- 고급 Typography 구글 폰트 적용 -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/web/style.css">
+</head>
+<body>
+    <div class="glass-bg"></div>
+    
+    <div class="container">
+        <!-- 헤더 영역 -->
+        <header>
+            <div class="brand">
+                <span class="status-indicator live"></span>
+                <h1>ANTIGRAVITY <span>Scalper</span></h1>
+                <span id="mode-badge" class="mode-badge">-</span>
+            </div>
+            <div class="last-updated">
+                <span>최근 업데이트</span>
+                <span id="update-time">-</span>
+            </div>
+        </header>
+
+        <!-- 주요 자산 요약 메인 카드 -->
+        <section class="summary-cards">
+            <div class="card main-balance">
+                <div class="card-label">총 자산 평가액</div>
+                <div class="card-value" id="total-asset">0 <span class="unit">KRW</span></div>
+                <div class="card-footer">
+                    <span class="profit-badge" id="cum-profit">0.00%</span>
+                    <span class="footer-desc">시작 자산 대비 누적 수익</span>
+                </div>
+            </div>
+            
+            <div class="card sub-balance">
+                <div class="card-label">보유 원화 잔고</div>
+                <div class="card-value" id="krw-balance">0 <span class="unit">KRW</span></div>
+                <div class="card-footer">
+                    <span class="footer-desc">주문 가능 금액</span>
+                </div>
+            </div>
+            
+            <div class="card active-assets">
+                <div class="card-label">현재 포지션 보유 코인</div>
+                <div class="card-value" id="active-positions-count">0 <span class="unit">개</span></div>
+                <div class="card-footer">
+                    <span class="footer-desc" id="active-positions-list">없음</span>
+                </div>
+            </div>
+
+            <div class="card total-traded">
+                <div class="card-label">누적 총 거래대금</div>
+                <div class="card-value" id="total-trade-amount">0 <span class="unit">KRW</span></div>
+                <div class="card-footer">
+                    <span class="footer-desc">매수 및 매도 체결 총액</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- 메인 콘텐츠 영역 (그리드 레이아웃) -->
+        <main class="dashboard-grid">
+            <!-- 감시 종목 섹션 -->
+            <section class="grid-section tickers-panel">
+                <div class="section-header">
+                    <h2>실시간 코인 감시 및 기술 지표 분석</h2>
+                    <span class="badge" id="tickers-count">0</span>
+                </div>
+                
+                <div class="control-row">
+                    <div class="filter-tabs">
+                        <button class="tab-btn active" data-tab="all">전체 감시</button>
+                        <button class="tab-btn" data-tab="active">보유 포지션</button>
+                        <button class="tab-btn" data-tab="trend">추세 강세</button>
+                        <button class="tab-btn" data-tab="oversold">낙폭 과대</button>
+                        <button class="tab-btn" data-tab="volume">거래대금 상위</button>
+                    </div>
+                    <div class="search-bar">
+                        <input type="text" id="ticker-search" placeholder="코인명/심볼 검색...">
+                    </div>
+                </div>
+
+                <div class="tickers-grid" id="tickers-container">
+                    <div class="loading">데이터 로딩 중...</div>
+                </div>
+            </section>
+
+            <!-- 매매 내역 타임라인 및 로그 섹션 -->
+            <section class="grid-section history-panel">
+                <div class="section-header">
+                    <h2>최근 매매 내역</h2>
+                </div>
+                <div class="history-list" id="history-container">
+                    <div class="loading">거래 내역 없음</div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="/web/app.js"></script>
+</body>
+</html>
